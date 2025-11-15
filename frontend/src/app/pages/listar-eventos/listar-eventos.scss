@@ -1,0 +1,144 @@
+.page-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: Arial, sans-serif;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  
+  h1 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 0.5rem;
+  }
+  
+  p {
+    font-size: 1.1rem;
+    color: #666;
+  }
+}
+
+.loading-container, .error-container, .no-events {
+  text-align: center;
+  padding: 3rem;
+  font-size: 1.2rem;
+  color: #777;
+}
+
+.error-container p {
+  color: #d9534f;
+  font-weight: bold;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.event-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.card-content {
+  padding: 1.5rem;
+  flex-grow: 1;
+  
+  h3 {
+    font-size: 1.4rem;
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  
+  .card-description {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+}
+
+.card-info {
+  font-size: 0.85rem;
+  color: #555;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  border-left: 3px solid #4CAF50;
+  padding-left: 0.75rem;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background-color: #f9f9f9;
+  border-top: 1px solid #eee;
+}
+
+.card-vagas {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #444;
+}
+
+.btn-details {
+  background-color: #4CAF50;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: background-color 0.3s ease;
+  
+  &:hover {
+    background-color: #45a049;
+  }
+}
+
+.card-status {
+  padding: 0.4rem 1.5rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-align: center;
+  color: #fff;
+  background-color: #666; 
+  &.inscrições\ abertas, &.inscricoes\ abertas {
+    background-color: #28a745;
+  }
+  
+  &.lotado {
+    background-color: #dc3545;
+  }
+  
+  &.em\ andamento {
+    background-color: #007bff;
+  }
+  
+  &.finalizado {
+    background-color: #6c757d;
+  }
+  
+  &.cancelado {
+    background-color: #ffc107;
+    color: #333;
+  }
+}

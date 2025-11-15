@@ -1,0 +1,46 @@
+<div class="page-container">
+  <header *ngIf="evento" class="page-header">
+    <h1>Lista de Inscritos</h1>
+    <a routerLink="/meus-eventos" class="breadcrumb-link">Meus Eventos</a>
+    <span class="breadcrumb-divider">/</span>
+    <span class="breadcrumb-active">{{ evento.titulo }}</span>
+  </header>
+  <header *ngIf="!evento && !isLoading" class="page-header">
+     <h1>Lista de Inscritos</h1>
+  </header>
+  <div *ngIf="isLoading" class="loading-container">
+    <p>Carregando lista de participantes...</p>
+  </div>
+  <div *ngIf="errorMessage" class="error-container">
+    <p>{{ errorMessage }}</p>
+  </div>
+  <div *ngIf="!isLoading && !errorMessage" class.="table-container">
+    <ng-container *ngIf="participantes.length > 0; else semParticipantes">
+      <div class="table-info">
+        <h3>Total de inscritos: {{ participantes.length }} / {{ evento?.limiteVagas }}</h3>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Data da Inscrição</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of participantes">
+            <td>{{ p.nome }}</td>
+            <td>{{ p.email }}</td>
+            <td>{{ p.dataInscricao | date: 'dd/MM/yyyy HH:mm' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </ng-container>
+    <ng-template #semParticipantes>
+      <div class="no-events">
+        <p>Ainda não há nenhum participante inscrito neste evento.</p>
+      </div>
+    </ng-template>
+
+  </div>
+</div>

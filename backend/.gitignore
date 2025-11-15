@@ -1,0 +1,19 @@
+# Arquivos compilados do Java/Maven
+target/
+*.class
+
+# Logs
+*.log
+logs/
+
+# Configurações do IDE
+.idea/
+*.iml
+*.iws
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
+# Arquivos de dependências (se aplicável)
+node_modules/

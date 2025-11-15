@@ -1,0 +1,53 @@
+<div class="page-container">
+  <header class="page-header">
+    <h1>Meus Eventos</h1>
+    <p>Gerencie os eventos que você criou.</p>
+  </header>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <p>Carregando seus eventos...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-container">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage" class="event-grid">
+
+    <div *ngFor="let evento of eventos" class="event-card">
+      
+      <div class="card-status" [ngClass]="evento.statusCalculado | lowercase">
+        {{ evento.statusCalculado | uppercase }}
+      </div>
+      
+      <div class="card-content">
+        <h3>{{ evento.titulo }}</h3>
+        
+        <div class="card-info">
+          <span>📅 {{ evento.dataInicio | date: 'dd/MM/yyyy • HH:mm' }}</span>
+        </div>
+        
+        <p class="card-description">{{ evento.descricao | slice:0:100 }}...</p>
+      </div>
+      
+      <div class="card-footer-organizador">
+        <span class="card-vagas">
+          Inscritos: {{ evento.vagasPreenchidas }} / {{ evento.limiteVagas }}
+        </span>
+        <div class="action-buttons">
+          <a [routerLink]="['/eventos', evento.idEvento, 'participantes']" class="btn btn-secondary">
+            Ver Inscritos
+          </a>
+          <a [routerLink]="['/eventos', evento.idEvento, 'editar']" class="btn btn-primary">
+            Editar
+          </a>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="eventos.length === 0" class="no-events">
+      <p>Você ainda não criou nenhum evento.</p>
+      <a routerLink="/criar-evento" class="btn btn-primary">Criar meu primeiro evento</a>
+    </div>
+
+  </div>
+</div>

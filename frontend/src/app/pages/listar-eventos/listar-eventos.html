@@ -1,0 +1,39 @@
+<div class="page-container">
+  <header class="page-header">
+    <h1>Próximos Eventos</h1>
+    <p>Encontre e participe dos melhores eventos.</p>
+  </header>
+  <div *ngIf="isLoading" class="loading-container">
+    <p>Carregando eventos...</p>
+  </div>
+  <div *ngIf="errorMessage" class="error-container">
+    <p>{{ errorMessage }}</p>
+  </div>
+  <div *ngIf="!isLoading && !errorMessage" class="event-grid">
+    <div *ngFor="let evento of eventos" class="event-card">
+      <div class="card-status" [ngClass]="evento.statusCalculado | lowercase">
+        {{ evento.statusCalculado | uppercase }}
+      </div>
+      <div class="card-content">
+        <h3>{{ evento.titulo }}</h3>
+        <div class="card-info">
+          <span>📅 {{ evento.dataInicio | date: 'dd/MM/yyyy • HH:mm' }}</span>
+          <span> organizador: {{ evento.organizadorNome }}</span>
+        </div>
+        <p class="card-description">{{ evento.descricao | slice:0:100 }}...</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-vagas">
+          Inscritos: {{ evento.vagasPreenchidas }} / {{ evento.limiteVagas }}
+        </span>
+        <a [routerLink]="['/evento', evento.idEvento]" class="btn btn-details">
+          Ver Detalhes
+        </a>
+      </div>
+    </div>
+    <div *ngIf="eventos.length === 0" class="no-events">
+      <p>Nenhum evento encontrado no momento.</p>
+    </div>
+
+  </div>
+</div>

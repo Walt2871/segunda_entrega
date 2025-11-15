@@ -1,0 +1,61 @@
+<div class="page-container">
+  <header class="page-header">
+    <h1>Minhas Inscrições</h1>
+    <p>Eventos que você irá participar.</p>
+  </header>
+  <div *ngIf="isLoading" class="loading-container">
+    <p>Carregando...</p>
+  </div>
+  <div *ngIf="errorMessage" class="error-container">
+    <p>{{ errorMessage }}</p>
+    <button (click)="limparMensagens()" class="btn btn-secondary">
+      Voltar para Inscrições
+    </button>
+  </div>
+  
+  <div *ngIf="successMessage" class="success-message">
+    <p>{{ successMessage }}</p>
+    <button (click)="limparMensagens()" class="btn btn-secondary">
+      Voltar para Inscrições
+    </button>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && !successMessage" class="inscricao-list">
+
+    <ng-container *ngIf="eventosInscritos.length > 0; else semInscricoes">
+
+      <div *ngFor="let evento of eventosInscritos" class="inscricao-card">
+        <div class="card-status" [ngClass]="evento.statusCalculado | lowercase">
+          {{ evento.statusCalculado | uppercase }}
+        </div>
+        <div class="card-content">
+          <h3>{{ evento.titulo }}</h3>
+          <div class="card-info">
+            <span>📅 {{ evento.dataInicio | date: 'dd/MM/yyyy • HH:mm' }}</span>
+            <span> por: {{ evento.organizadorNome }}</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a [routerLink]="['/evento', evento.idEvento]" class="btn btn-secondary">
+            Ver Detalhes
+          </a>
+          <button 
+            (click)="cancelarInscricao(evento.idEvento)" 
+            class="btn btn-danger"
+            [disabled]="evento.statusCalculado === 'FINALIZADO' || evento.statusCalculado === 'CANCELADO'">
+            Cancelar Inscrição
+          </button>
+        </div>
+      </div>
+      
+    </ng-container>
+
+    <ng-template #semInscricoes>
+      <div class="no-events">
+        <p>Você ainda não se inscreveu em nenhum evento.</p>
+        <a routerLink="/eventos" class="btn btn-primary">Ver eventos disponíveis</a>
+      </div>
+    </ng-template>
+
+  </div>
+</div>

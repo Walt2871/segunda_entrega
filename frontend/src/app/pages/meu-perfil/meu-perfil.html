@@ -1,0 +1,135 @@
+<div class="page-container">
+  <header class="page-header">
+    <h1>Meu Perfil</h1>
+    <p>Suas informações de conta no EventFlow.</p>
+  </header>
+  <div *ngIf="isLoading && !usuario" class="loading-container">
+    <p>Carregando seu perfil...</p>
+  </div>
+  <div *ngIf="errorMessage && !modoEdicao && !modoSenha" class="error-container">
+    <p>{{ errorMessage }}</p>
+  </div>
+  <div *ngIf="successMessage" class="success-message">
+    <p>{{ successMessage }}</p>
+  </div>
+  <div *ngIf="usuario" class="profile-card">
+    <ng-container *ngIf="!modoEdicao && !modoSenha">
+      <div class="profile-header">
+        <div class="profile-avatar">
+          <span>{{ usuario.nome | slice:0:1 }}</span>
+        </div>
+        <h2>{{ usuario.nome }}</h2>
+        <span class="profile-badge" [ngClass]="usuario.tipo | lowercase">
+          {{ usuario.tipo }}
+        </span>
+      </div>
+      <div class="profile-body">
+        <h3>Detalhes da Conta</h3>
+        <div class="info-grid">
+          <div class="info-item">
+            <strong>E-mail:</strong>
+            <span>{{ usuario.email }}</span>
+          </div>
+          <div class="info-item">
+            <strong>Membro Desde:</strong>
+            <span>{{ usuario.dataCriacao | date: 'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+        <div class="profile-actions">
+          <button (click)="toggleModoEdicao()" class="btn btn-secondary">Editar Perfil</button>
+          <button (click)="toggleModoSenha()" class="btn btn-danger">Alterar Senha</button>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="modoEdicao">
+      <div class="profile-body-form">
+        <h3>Editar Perfil</h3>
+        <div *ngIf="errorMessage" class="error-message form-error">
+          {{ errorMessage }}
+        </div>
+        <form (ngSubmit)="onSalvarPerfil()" #perfilForm="ngForm">
+          <div class="form-group">
+            <label for="nome">Nome Completo</label>
+            <input 
+              type="text" 
+              id="nome" 
+              name="nome"
+              [(ngModel)]="perfilData.nome"
+              required
+              minlength="2"
+              #nomeInput="ngModel"
+            >
+            <div *ngIf="nomeInput.invalid && (nomeInput.dirty || nomeInput.touched)" class="validation-error">
+              Nome é obrigatório (mínimo 2 caracteres).
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" (click)="toggleModoEdicao()" class="btn btn-secondary">
+              Cancelar
+            </button>
+            <button type="submit" [disabled]="perfilForm.invalid || isLoading" class="btn btn-submit">
+              <span *ngIf="!isLoading">Salvar Alterações</span>
+              <span *ngIf="isLoading">Salvando...</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="modoSenha">
+      <div class="profile-body-form">
+        <h3>Alterar Senha</h3>
+        <div *ngIf="errorMessage" class="error-message form-error">
+          {{ errorMessage }}
+        </div>
+        <form (ngSubmit)="onSalvarSenha()" #senhaForm="ngForm">
+          <div class="form-group">
+            <label for="senhaAntiga">Senha Antiga</label>
+            <input 
+              type="password" 
+              id="senhaAntiga" 
+              name="senhaAntiga"
+              [(ngModel)]="senhaData.senhaAntiga"
+              required
+            >
+          </div>
+          <div class="form-group">
+            <label for="novaSenha">Nova Senha</label>
+            <input 
+              type="password" 
+              id="novaSenha" 
+              name="novaSenha"
+              [(ngModel)]="senhaData.novaSenha"
+              required
+              minlength="6"
+              #novaSenhaInput="ngModel"
+            >
+             <div *ngIf="novaSenhaInput.invalid && (novaSenhaInput.dirty || novaSenhaInput.touched)" class="validation-error">
+              A nova senha deve ter no mínimo 6 caracteres.
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="confirmacaoNovaSenha">Confirmar Nova Senha</label>
+            <input 
+              type="password" 
+              id="confirmacaoNovaSenha" 
+              name="confirmacaoNovaSenha"
+              [(ngModel)]="confirmacaoNovaSenha"
+              required
+            >
+          </div>
+          <div class="form-actions">
+            <button type="button" (click)="toggleModoSenha()" class="btn btn-secondary">
+              Cancelar
+            </button>
+            <button type="submit" [disabled]="senhaForm.invalid || isLoading" class="btn btn-submit">
+              <span *ngIf="!isLoading">Alterar Senha</span>
+              <span *ngIf="isLoading">Salvando...</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </ng-container>
+  </div>
+</div>

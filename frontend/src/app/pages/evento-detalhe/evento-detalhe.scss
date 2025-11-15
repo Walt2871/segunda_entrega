@@ -1,0 +1,132 @@
+@import '../listar-eventos/listar-eventos.scss';
+@import '../meu-perfil/meu-perfil.scss';
+
+.detalhe-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.detalhe-header {
+  padding: 2.5rem 2rem;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  text-align: center;
+  
+  h1 {
+    font-size: 2.8rem;
+    color: #333;
+    margin: 1rem 0 0.5rem 0;
+  }
+  
+  .organizador {
+    font-size: 1.1rem;
+    color: #555;
+  }
+  
+  .detalhe-status {
+    @extend .card-status; 
+    display: inline-block;
+    font-size: 0.9rem;
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+  }
+}
+
+.detalhe-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
+.detalhe-descricao {
+  h2 {
+    font-size: 1.8rem;
+    color: #333;
+    border-bottom: 2px solid #4CAF50;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  p {
+    font-size: 1.1rem;
+    color: #444;
+    line-height: 1.7;
+    white-space: pre-wrap;
+  }
+}
+
+.detalhe-sidebar {
+  position: sticky;
+  top: 2rem;
+}
+
+.info-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  padding: 1.5rem;
+  
+  h3 {
+    font-size: 1.3rem;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.75rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+  
+  .info-item {
+    margin-bottom: 1rem;
+  }
+}
+
+.action-box {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #eee;
+}
+
+.info-box {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  text-align: center;
+  background-color: #f4f4f4;
+  border-radius: 5px;
+  color: #555;
+  font-size: 0.95rem;
+
+  a {
+    color: #4CAF50;
+    font-weight: bold;
+    text-decoration: none;
+  }
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 0.85rem;
+  border: none;
+  border-radius: 5px;
+  background-color: #4CAF50;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  
+  &:hover {
+    background-color: #45a049;
+  }
+}
+
+@media (max-width: 768px) {
+  .detalhe-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .detalhe-sidebar {
+    position: static;
+    margin-top: 2rem;
+  }
+}

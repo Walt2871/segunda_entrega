@@ -1,0 +1,88 @@
+@import '../listar-eventos/listar-eventos.scss';
+@import '../meus-eventos/meus-eventos.scss';
+
+.page-header {
+  text-align: left;
+  
+  .breadcrumb-link {
+    color: #4CAF50;
+    text-decoration: none;
+    font-weight: bold;
+    
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+  
+  .breadcrumb-divider {
+    margin: 0 0.5rem;
+    color: #999;
+  }
+  
+  .breadcrumb-active {
+    color: #333;
+    font-weight: bold;
+  }
+}
+
+.table-container {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  overflow: hidden;
+  margin-top: 2rem;
+}
+
+.table-info {
+  padding: 1rem 1.5rem;
+  background-color: #f9f9f9;
+  border-bottom: 1px solid #eee;
+  
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #333;
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  
+  thead tr {
+    background-color: #f1f1f1;
+    border-bottom: 2px solid #ddd;
+  }
+  
+  th {
+    padding: 1rem;
+    text-align: left;
+    font-size: 0.9rem;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  tbody tr {
+    border-bottom: 1px solid #eee;
+    
+    &:last-child {
+      border-bottom: none;
+    }
+    
+    &:hover {
+      background-color: #fafafa;
+    }
+  }
+  
+  td {
+    padding: 1rem;
+    font-size: 0.95rem;
+    color: #444;
+    
+    &:first-child {
+      font-weight: bold;
+      color: #333;
+    }
+  }
+}

@@ -1,0 +1,9 @@
+@import '../login/login.scss';
+
+.form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: white;
+}

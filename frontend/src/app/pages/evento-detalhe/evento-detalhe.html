@@ -1,0 +1,52 @@
+<div class="page-container">
+  <div *ngIf="isLoading" class="loading-container">
+    <p>Carregando detalhes do evento...</p>
+  </div>
+  <div *ngIf="errorMessage && !isLoading" class="error-container">
+    <p>{{ errorMessage }}</p>
+    <a routerLink="/eventos" class="btn btn-secondary">Voltar aos Eventos</a>
+  </div>
+  <div *ngIf="evento && !isLoading" class="detalhe-container">
+    <header class="detalhe-header">
+      <span class="detalhe-status" [ngClass]="evento.statusCalculado | lowercase">
+        {{ evento.statusCalculado | uppercase }}
+      </span>
+      <h1>{{ evento.titulo }}</h1>
+      <p class="organizador">Organizado por: <strong>{{ evento.organizadorNome }}</strong></p>
+    </header>
+    <div class="detalhe-grid">
+      <div class="detalhe-descricao">
+        <h2>Sobre o Evento</h2>
+        <p>{{ evento.descricao }}</p>
+      </div>
+      <aside class="detalhe-sidebar">
+        <div class="info-card">
+          <h3>Informações</h3>
+          <div class="info-item">
+            <strong>Início:</strong>
+            <span>{{ evento.dataInicio | date: 'dd/MM/yyyy, HH:mm' }}h</span>
+          </div>
+          <div class="info-item">
+            <strong>Término:</strong>
+            <span>{{ evento.dataFim | date: 'dd/MM/yyyy, HH:mm' }}h</span>
+          </div>
+          <div class="info-item">
+            <strong>Vagas:</strong>
+            <span>{{ evento.vagasPreenchidas }} / {{ evento.limiteVagas }}</span>
+          </div>
+          <div *ngIf="podeInscrever()" class="action-box">
+            <button (click)="onInscreverSe()" class="btn btn-submit">
+              Quero me Inscrever!
+            </button>
+          </div>
+          <div *ngIf="isParticipante() && !podeInscrever()" class="info-box">
+            Inscrições encerradas ou evento lotado.
+          </div>
+          <div *ngIf="!authService.isLoggedIn()" class="info-box">
+            <a routerLink="/login">Faça login</a> como participante para se inscrever.
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>

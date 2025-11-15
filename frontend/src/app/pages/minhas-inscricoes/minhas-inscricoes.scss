@@ -1,0 +1,147 @@
+@import '../listar-eventos/listar-eventos.scss';
+@import '../meus-eventos/meus-eventos.scss';
+
+.success-message {
+  padding: 1rem;
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  border-radius: 5px;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto 1.5rem auto;
+}
+
+.inscricao-list {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.inscricao-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+  
+  &:hover {
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  }
+}
+
+.card-status {
+  flex-shrink: 0;
+  width: 120px;
+  padding: 1rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-align: center;
+  color: #fff;
+  height: 100%;
+  align-self: stretch;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-content {
+  padding: 1.5rem;
+  flex-grow: 1;
+  
+  h3 {
+    font-size: 1.5rem;
+    color: #333;
+    margin: 0 0 0.5rem 0;
+  }
+  
+  .card-info {
+    font-size: 0.95rem;
+    color: #555;
+    display: flex;
+    gap: 1rem;
+  }
+}
+
+.card-actions {
+  padding: 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.btn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-secondary {
+  background-color: white;
+  color: #333;
+  border-color: #ccc;
+  
+  &:hover {
+    background-color: #f9f9f9;
+  }
+}
+
+.btn-danger {
+  background-color: #d9534f;
+  color: white;
+  
+  &:hover {
+    background-color: #c9302c;
+  }
+  
+  &:disabled {
+    background-color: #ccc;
+    color: #666;
+    border-color: #ccc;
+    cursor: not-allowed;
+  }
+}
+
+@media (max-width: 768px) {
+  .inscricao-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .card-status {
+    width: 100%;
+    height: auto;
+    padding: 0.5rem;
+  }
+  
+  .card-content {
+    text-align: center;
+    .card-info {
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: center;
+    }
+  }
+  
+  .card-actions {
+    flex-direction: column;
+    padding-top: 0;
+  }
+
+  .error-container button,
+.success-message button {
+  margin-top: 1rem;
+}
+}

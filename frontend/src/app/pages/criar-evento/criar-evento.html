@@ -1,0 +1,98 @@
+<div class="form-container">
+  <form (ngSubmit)="onSubmit()" #criarEventoForm="ngForm">
+    <h2>Criar Novo Evento</h2>
+    <p>Preencha os detalhes abaixo para cadastrar seu evento.</p>
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+    <div *ngIf="formErrorMessage" class="info-message">
+      {{ formErrorMessage }}
+    </div>
+    <div class="form-group">
+      <label for="titulo">Título do Evento</label>
+      <input 
+        type="text" 
+        id="titulo" 
+        name="titulo"
+        [(ngModel)]="eventoData.titulo"
+        required
+        minlength="5"
+        #tituloInput="ngModel"
+      >
+      <div *ngIf="tituloInput.invalid && (tituloInput.dirty || tituloInput.touched)" class="validation-error">
+        Título é obrigatório (mínimo 5 caracteres).
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="descricao">Descrição</label>
+      <textarea 
+        id="descricao" 
+        name="descricao"
+        [(ngModel)]="eventoData.descricao"
+        required
+        rows="5"
+        #descInput="ngModel"
+      ></textarea>
+      <div *ngIf="descInput.invalid && (descInput.dirty || descInput.touched)" class="validation-error">
+        Descrição é obrigatória.
+      </div>
+    </div>
+    <div class="date-group">
+      <div class="form-group">
+        <label for="dataInicio">Data e Hora de Início</label>
+        <input 
+          type="datetime-local" 
+          id="dataInicio" 
+          name="dataInicio"
+          [(ngModel)]="eventoData.dataInicio"
+          [min]="minStartDate"  
+          (change)="onDataInicioChange()" 
+          required
+          #dataInicioInput="ngModel"
+        >
+        <div *ngIf="dataInicioInput.invalid && (dataInicioInput.dirty || dataInicioInput.touched)" class="validation-error">
+          <span *ngIf="dataInicioInput.errors?.['min']">Data de início não pode ser no passado.</span>
+          <span *ngIf="dataInicioInput.errors?.['required']">Data de início é obrigatória.</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="dataFim">Data e Hora de Término</label>
+        <input 
+          type="datetime-local" 
+          id="dataFim" 
+          name="dataFim"
+          [(ngModel)]="eventoData.dataFim"
+          [min]="eventoData.dataInicio" 
+          [disabled]="!eventoData.dataInicio" 
+          required
+          #dataFimInput="ngModel"
+        >
+        <div *ngIf="dataFimInput.invalid && (dataFimInput.dirty || dataFimInput.touched)" class="validation-error">
+          <span *ngIf="dataFimInput.errors?.['min']">Data de fim não pode ser anterior à de início.</span>
+          <span *ngIf="dataFimInput.errors?.['required']">Data de fim é obrigatória.</span>
+        </div>
+        <small *ngIf="!eventoData.dataInicio">Por favor, selecione uma data de início primeiro.</small>
+      </div>
+      
+    </div>
+    <div class="form-group">
+      <label for="limiteVagas">Número de Vagas</label>
+      <input 
+        type="number" 
+        id="limiteVagas" 
+        name="limiteVagas"
+        [(ngModel)]="eventoData.limiteVagas"
+        required
+        min="1"
+        #vagasInput="ngModel"
+      >
+      <div *ngIf="vagasInput.invalid && (vagasInput.dirty || vagasInput.touched)" class="validation-error">
+        Número de vagas é obrigatório (mínimo 1).
+      </div>
+    </div>
+    <button type="submit" [disabled]="criarEventoForm.invalid || isLoading" class="btn btn-submit">
+      <span *ngIf="!isLoading">Criar Evento</span>
+      <span *ngIf="isLoading">Salvando...</span>
+    </button>
+  </form>
+</div>

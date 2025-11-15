@@ -1,0 +1,77 @@
+<ng-container *ngIf="!isLoggedIn">
+  <div class="home-container">
+    <header class="hero">
+      <h1>Bem-vindo ao EventFlow</h1>
+      <p>A sua plataforma completa para gerenciamento de eventos.</p>
+      <div class="cta-buttons">
+        <a routerLink="/login" class="btn btn-secondary">
+          Entrar
+        </a>
+        <a routerLink="/register" class="btn btn-primary-home">
+          Comece Agora
+        </a>
+      </div>
+    </header>
+    <section class="features">
+      <h2>Funcionalidades Principais</h2>
+      <div class="feature-list">
+        <div class="feature-item">
+          <h3>Crie Eventos</h3>
+          <p>Como organizador, crie e gerencie seus eventos com facilidade.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Inscreva-se</h3>
+          <p>Como participante, encontre e inscreva-se nos eventos do seu interesse.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Gerencie Vagas</h3>
+          <p>Controle de vagas em tempo real, sem complicações.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="isLoggedIn && isOrganizador">
+  <div class="dashboard-container">
+    <header class="dashboard-hero">
+      <h1>Olá, Organizador!</h1>
+      <p>Pronto para criar seu próximo evento de sucesso?</p>
+    </header>
+    <section class="quick-links">
+      <h2>Ações Rápidas</h2>
+      <div class="link-list">
+        <a routerLink="/criar-evento" class="link-card">
+          <h3>Criar Novo Evento</h3>
+          <p>Comece a configurar seu próximo evento agora mesmo.</p>
+        </a>
+        <a routerLink="/meus-eventos" class="link-card">
+          <h3>Meus Eventos</h3>
+          <p>Veja e gerencie todos os eventos que você criou.</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="isLoggedIn && isParticipante">
+  <div class="dashboard-container">
+    <header class="dashboard-hero">
+      <h1>Olá, Participante!</h1>
+      <p>Encontre sua próxima experiência incrível.</p>
+    </header>
+    <section class="quick-links">
+      <h2>O que você gostaria de fazer?</h2>
+      <div class="link-list">
+        <a routerLink="/eventos" class="link-card">
+          <h3>Ver Todos os Eventos</h3>
+          <p>Explore o catálogo completo de eventos disponíveis.</p>
+        </a>
+        <a routerLink="/minhas-inscricoes" class="link-card">
+          <h3>Minhas Inscrições</h3>
+          <p>Veja todos os eventos nos quais você está inscrito.</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</ng-container>
